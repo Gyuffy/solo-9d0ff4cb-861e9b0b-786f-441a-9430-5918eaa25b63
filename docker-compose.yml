@@ -1,0 +1,18 @@
+services:
+  narration:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: narration-playout:latest
+    container_name: narration-playout
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-I", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz').status==200 else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 3s
